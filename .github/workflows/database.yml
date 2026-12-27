@@ -1,0 +1,15 @@
+name: SQL Server database
+on:
+  push:
+    paths: ['database/**', '.github/workflows/database.yml']
+  pull_request:
+    paths: ['database/**', '.github/workflows/database.yml']
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash database/test.sh
