@@ -17,3 +17,14 @@ for run in 1 2; do
     sql -i database/seed.sql
 done
 sql -i database/test.sql
+
+# Linux Docker bridge on GitHub Actions. Do not expose SQL Server to the LAN.
+if [[ ${1:-} == --api ]]; then
+    host=$(docker inspect -f '{{.NetworkSettings.Networks.bridge.IPAddress}}' "$container")
+    export ConnectionStrings__SmartQueue="Server=$host;Database=SmartQueueDB;User ID=sa;Password=$MSSQL_SA_PASSWORD;TrustServerCertificate=True"
+    dotnet src/SmartQueue.Server/bin/Release/net10.0/SmartQueue.Server.dll --urls http://127.0.0.1:5189 &
+    pid=$!
+    trap 'kill "$pid" 2>/dev/null || true; docker rm -f "$container" >/dev/null' EXIT
+    curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5189/api/v1/health | grep -Fx READY
+    curl -fsS http://127.0.0.1:5189/api/v1/services | grep -F DV01
+fi
