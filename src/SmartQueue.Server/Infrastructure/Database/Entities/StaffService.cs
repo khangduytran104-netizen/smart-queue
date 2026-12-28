@@ -8,6 +8,7 @@ namespace SmartQueue.Server.Infrastructure.Database.Entities;
 [PrimaryKey(nameof(StaffId), nameof(ServiceId))]
 public sealed class StaffService
 {
+    public bool Active { get; set; } = true;
     [Column(TypeName = "varchar(36)")]
     public required string StaffId { get; set; }
 

@@ -9,3 +9,17 @@ nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250p
 a { color: #05645c }
 nav a { display: grid; gap: 12px; background: white; padding: 24px; border: 1px solid #dbe6e6; border-radius: 14px; text-decoration: none }
 nav a:hover, nav a:focus-visible { border-color: #05645c }
+.columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:24px; align-items:start; margin:24px 0 }
+form, article { background:white; border:1px solid #d6e3e9; border-radius:16px; padding:22px; margin-bottom:12px; overflow-wrap:anywhere }
+h2 { font-size:21px; margin:0 0 18px }
+label { display:block; font-size:15px; margin-bottom:16px }
+input:not([type=checkbox]), select { display:block; width:100%; padding:10px; margin-top:6px; font:inherit; border:1px solid #92aab8; border-radius:8px; background:white; color:inherit }
+input[type=checkbox] { margin-right:8px; accent-color:#05645c }
+button { font:inherit; font-size:15px; font-weight:600; padding:10px 16px; border:0; border-radius:9px; color:white; background:#05645c; cursor:pointer }
+button:hover { background:#16405b }
+button:disabled { opacity:.6; cursor:wait }
+article button, header button, .tabs button[aria-pressed=false] { background:#e1f0ef; color:#05504a; margin:6px 6px 0 0 }
+article button:hover, header button:hover, .tabs button[aria-pressed=false]:hover { background:#cbe3e2 }
+.tabs { margin:20px 0; display:flex; flex-wrap:wrap; gap:5px; align-items:baseline }
+#notice { position:sticky; top:8px; padding:12px; background:#dbf6ed; border-radius:8px }
+#notice.error { color:#8c3018; background:#ffebe2 }

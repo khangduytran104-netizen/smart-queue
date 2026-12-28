@@ -1,5 +1,7 @@
 # SmartQueue
 
+[Hướng dẫn chạy GR1, kích hoạt quản trị viên và kiểm thử](docs/gr1.md)
+
 Khung C# cho hệ thống đặt lịch và xếp hàng. ASP.NET Core phục vụ Razor Pages, HTTP API và WebSocket trên cùng một cổng. EF Core đọc SQL Server 2022.
 
 ## Chạy lần đầu

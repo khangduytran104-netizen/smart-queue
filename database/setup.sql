@@ -19,5 +19,7 @@ IF OBJECT_ID('dbo.SchemaVersions','U') IS NULL
 GO
 :r database/migrations/001.sql
 GO
+:r database/migrations/002.sql
+GO
 COMMIT;
 GO

@@ -28,6 +28,7 @@ public sealed class Appointment
 
     [Column(TypeName = "varchar(36)")]
     public required string ServiceId { get; set; }
+    public string? ServiceName { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]
     public decimal Price { get; set; }

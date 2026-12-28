@@ -1,6 +1,18 @@
 @page
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "ADMIN")]
 @{ ViewData["Title"] = "Quản trị"; }
-<small>GR1 · Đang phát triển</small>
-<h1>Quản trị</h1>
-<p>Quản lý dịch vụ, nhân viên, quầy và ca.</p>
-<a href="/">Về trang chủ</a>
+<small>GR1 · QUẢN TRỊ</small>
+<h1>Cấu hình hệ thống</h1>
+<div id="management">
+    <div class="tabs">
+        <button data-tab="services">Dịch vụ</button>
+        <button data-tab="staff">Nhân viên</button>
+        <button data-tab="desks">Quầy</button>
+        <button data-tab="shifts">Ca làm</button>
+        <button data-tab="days-off">Ngày nghỉ</button>
+    </div>
+    <div class="columns">
+        <section id="records"></section>
+        <form id="editor"></form>
+    </div>
+</div>

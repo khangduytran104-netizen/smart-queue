@@ -8,6 +8,7 @@ namespace SmartQueue.Server.Infrastructure.Database.Entities;
 [PrimaryKey(nameof(Id))]
 public sealed class User
 {
+    public bool Accepting { get; set; } = true;
     [Column(TypeName = "varchar(36)")]
     public required string Id { get; set; }
 

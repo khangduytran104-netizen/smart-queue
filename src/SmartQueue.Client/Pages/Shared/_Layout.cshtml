@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="/_content/SmartQueue.Client/assets/site.css">
 </head>
 <body>
-<header><a href="/">SmartQueue</a><span>Môi trường phát triển</span></header>
-<main>@RenderBody()</main>
+<header><a href="/">SmartQueue</a>@if (User.Identity?.IsAuthenticated == true) { <span>@User.Identity.Name <button id="logout">Đăng xuất</button></span> } else { <a href="/Auth">Đăng nhập</a> }</header>
+<main><p id="notice" role="status" hidden></p>@RenderBody()</main>
+<script type="module" src="/_content/SmartQueue.Client/assets/accounts.js"></script>
 </body>
 </html>
