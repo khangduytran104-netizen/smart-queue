@@ -7,4 +7,3 @@ public static class UsersEndpoints
         var group = api.MapGroup("/me").WithTags("Users");
     }
 }
-```[cite: 13]
