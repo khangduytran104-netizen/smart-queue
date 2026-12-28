@@ -11,7 +11,7 @@ public class MappingTests
         using var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>()
             .UseSqlServer("Server=localhost;Database=SmartQueueDB").Options);
         var tables = db.Model.GetEntityTypes().ToArray();
-        Assert.Equal(14, tables.Length);
+        Assert.Equal(15, tables.Length);
         Assert.All(tables, t => Assert.NotNull(t.FindPrimaryKey()));
         Assert.Contains("[dbo].[Appointments]", db.Appointments.ToQueryString());
         Assert.Contains(db.Tickets.EntityType.GetProperties(), p => p.Name == "VersionStamp" && p.IsConcurrencyToken);

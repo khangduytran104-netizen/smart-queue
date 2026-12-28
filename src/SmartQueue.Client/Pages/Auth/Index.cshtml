@@ -1,6 +1,26 @@
 @page
 @{ ViewData["Title"] = "Tài khoản"; }
-<small>GR1 · Đang phát triển</small>
-<h1>Tài khoản</h1>
-<p>Đăng ký, đăng nhập và quản lý phiên.</p>
-<a href="/">Về trang chủ</a>
+<small>GR1 · TÀI KHOẢN</small>
+<h1>Chào mừng bạn</h1>
+@if (!Request.IsHttps)
+{
+    <p>Đăng nhập cần kết nối HTTPS. Hãy chạy server với profile https và mở cổng 7133.</p>
+}
+else
+{
+    <div class="columns">
+        <form id="login">
+            <h2>Đăng nhập</h2>
+            <label>Email<input name="email" type="email" autocomplete="username" required /></label>
+            <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required /></label>
+            <button>Đăng nhập</button>
+        </form>
+        <form id="register">
+            <h2>Tạo tài khoản khách</h2>
+            <label>Họ tên<input name="fullName" maxlength="120" autocomplete="name" required /></label>
+            <label>Email<input name="email" type="email" maxlength="254" autocomplete="email" required /></label>
+            <label>Mật khẩu<input name="password" type="password" maxlength="256" autocomplete="new-password" required /></label>
+            <button>Đăng ký</button>
+        </form>
+    </div>
+}

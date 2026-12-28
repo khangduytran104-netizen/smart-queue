@@ -19,7 +19,7 @@ Khi demo LAN, chỉ backend truy cập SmartQueueDB trên máy chủ.
 
 ## Quy ước tích hợp
 
-- setup.sql tạo database nếu thiếu và áp dụng migration chưa chạy. Giữ nguyên migration đã chia sẻ. Thêm file 002.sql có kiểm tra và ghi phiên bản tương tự 001, thêm dòng :r và GO trước COMMIT trong setup.sql. SQL là nguồn schema chung, chưa dùng EF migrations.
+- setup.sql tạo database nếu thiếu và áp dụng migration chưa chạy. Giữ nguyên migration đã chia sẻ. Thêm file 003.sql có kiểm tra và ghi phiên bản tương tự 001, thêm dòng :r và GO trước COMMIT trong setup.sql. SQL là nguồn schema chung, chưa dùng EF migrations.
 - seed.sql tùy chọn cho DB dev mới. Tạo An, Bình, NV01, NV02, AD01, Q01/Q02, DV01/DV02 với giá minh họa và ca hôm nay theo giờ Việt Nam. Chạy lại để thêm ca ngày mới. Tài khoản mẫu bị khóa đến khi GR1 đặt hash mật khẩu và bật Enabled. Không commit mật khẩu, chuỗi kết nối thật hay bản sao DB.
 - GR1 quản lý Users, Sessions, Services, StaffServices, Desks, Shifts. Kiểm tra quyền và ảnh hưởng tới lịch hiện có khi sửa ca.
 - GR2 dùng Appointments. GR3 dùng Tickets, QueueCounters. WorkDate và giờ ca/lịch theo giờ Việt Nam, các cột Utc theo UTC. VersionStamp là rowversion. Khi dùng EF Core với bảng có trigger, cấu hình UseSqlOutputClause(false) trên Shifts, Appointments, Tickets (EF Core 8+).

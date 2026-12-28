@@ -28,6 +28,7 @@ public sealed class Ticket
 
     [Column(TypeName = "varchar(36)")]
     public required string ServiceId { get; set; }
+    public string? ServiceName { get; set; }
 
     [Column(TypeName = "int")]
     public int TicketNumber { get; set; }

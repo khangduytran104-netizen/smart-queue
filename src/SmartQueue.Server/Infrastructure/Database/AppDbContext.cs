@@ -11,6 +11,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<StaffService> StaffServices => Set<StaffService>();
     public DbSet<Desk> Desks => Set<Desk>();
     public DbSet<Shift> Shifts => Set<Shift>();
+    public DbSet<DayOff> DaysOff => Set<DayOff>();
     public DbSet<Appointment> Appointments => Set<Appointment>();
     public DbSet<QueueCounter> QueueCounters => Set<QueueCounter>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
