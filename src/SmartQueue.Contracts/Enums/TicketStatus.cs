@@ -1,12 +1,3 @@
 namespace SmartQueue.Contracts.Enums;
 
-public enum TicketStatus
-{
-    WAITING,
-    CALLED,
-    SERVING,
-    COMPLETED,
-    NO_SHOW,
-    CANCELLED,
-    EXPIRED
-}
+public enum TicketStatus { WAITING, CALLED, SERVING, COMPLETED, CANCELLED, NO_SHOW, EXPIRED }
